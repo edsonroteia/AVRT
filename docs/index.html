@@ -8,8 +8,10 @@
 <meta name="keywords" content="Audio-Visual, Reasoning, Reinforcement Learning, Multimodal Learning">
 <meta property="og:title" content="AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers">
 <meta property="og:type" content="website">
-<meta property="og:image" content="./static/images/page1.webp">
-<link rel="icon" href="/favicon.svg">
+<link rel="canonical" href="https://edsonroteia.github.io/AVRT/">
+<meta property="og:url" content="https://edsonroteia.github.io/AVRT/">
+<meta property="og:image" content="https://edsonroteia.github.io/AVRT/static/images/page1.webp">
+<link rel="icon" href="https://edsonroteia.github.io/favicon.svg">
 <link rel="preload" href="./static/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./static/css/site.css">
 <script>
@@ -17,39 +19,53 @@
   (() => {
     let t = new URLSearchParams(location.search).get('theme');
     if (!t) try { t = localStorage.getItem('nl-theme'); } catch (e) {}
-    if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     document.documentElement.dataset.theme = t;
   })();
 </script>
 </head>
 <body>
 <header class="bar">
-  <a class="home" href="/"><img src="/images/profile_pic_bright.jpeg" alt="" width="28" height="28"><span>Edson Araujo</span></a>
+  <a class="home" aria-label="Edson Araujo homepage" href="https://edsonroteia.github.io/"><img src="https://edsonroteia.github.io/images/profile_pic_bright.jpeg" alt="" width="36" height="36"><span>Edson Araujo</span></a>
   <nav class="toc" aria-label="Sections">
     <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#bibtex">BibTeX</a>
   </nav>
-  <button class="theme" type="button" aria-label="Switch light / dark"></button>
+  <button class="theme" type="button" aria-label="Toggle dark mode"></button>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="top">
   <section class="hero">
     <div class="hero__text">
-      <p class="kicker"><span class="v">arXiv 2026</span><span>Reasoning</span></p>
-      <h1>AVRT<small>Audio-Visual Reasoning Transfer through Single-Modality Teachers</small></h1>
-      <p class="au"><a href="https://www.linkedin.com/in/edsonroteia/" class=me>Edson Araujo</a><sup>1</sup>, <a href="https://www.csail.mit.edu/person/saurabhchand-bhati">Saurabhchand Bhati</a><sup>2</sup>, <a href="https://scholar.google.com/citations?user=LMLI4EAAAAAJ">M. Jehanzeb Mirza</a><sup>2</sup>, <a href="https://scholar.google.com/citations?user=E_loSC8AAAAJ">Brian Kingsbury</a><sup>3</sup>, <a href="https://research.ibm.com/people/samuel-thomas">Samuel Thomas</a><sup>3</sup>, <a href="https://research.ibm.com/people/rogerio-feris">Rogerio Feris</a><sup>3,4</sup>, <a href="https://www.csail.mit.edu/person/jim-glass">James R. Glass</a><sup>2</sup>, <a href="https://hildekuehne.github.io/">Hilde Kuehne</a><sup>4,5</sup></p>
-      
-      <p class="aff"><span><sup>1</sup>University of Tubingen</span><span><sup>2</sup>MIT</span><span><sup>3</sup>IBM Research</span><span><sup>4</sup>MIT-IBM Watson AI Lab</span><span><sup>5</sup>Tuebingen AI Center</span></p>
-      <div class="acts"><a href="https://arxiv.org/abs/2604.16617" class="primary" target="_blank" rel="noopener">Paper</a><a href="https://arxiv.org/pdf/2604.16617" target="_blank" rel="noopener">PDF ↗</a><span class="soon" title="Coming soon">Code<small>soon</small></span><a href="#bibtex">BibTeX</a></div>
+      <div class="title">
+        <p class="kicker"><span class="v">arXiv 2026</span><span>Audio-visual reasoning</span></p>
+        <h1>AVRT<small>Audio-Visual Reasoning Transfer through Single-Modality Teachers</small></h1>
+        <a class="sheet" href="https://arxiv.org/pdf/2604.16617" aria-label="First page of the paper (PDF)"><span class="sheet__pg"><img src="./static/images/page1.webp" alt="" width="1000" height="1294" decoding="async"><span class="sheet__tag">PDF</span></span></a>
+      </div>
+      <p class="au"><a href="https://www.linkedin.com/in/edsonroteia/" class="me">Edson Araujo</a><sup>1</sup>, <a href="https://www.csail.mit.edu/person/saurabhchand-bhati">Saurabhchand Bhati</a><sup>2</sup>, <a href="https://scholar.google.com/citations?user=LMLI4EAAAAAJ">M. Jehanzeb Mirza</a><sup>2</sup>, <a href="https://scholar.google.com/citations?user=E_loSC8AAAAJ">Brian Kingsbury</a><sup>3</sup>, <a href="https://research.ibm.com/people/samuel-thomas">Samuel Thomas</a><sup>3</sup>, <a href="https://research.ibm.com/people/rogerio-feris">Rogerio Feris</a><sup>3,4</sup>, <a href="https://www.csail.mit.edu/person/jim-glass">James R. Glass</a><sup>2</sup>, <a href="https://hildekuehne.github.io/">Hilde Kuehne</a><sup>4,5</sup></p>
+      <p class="aff"><span><sup>1</sup>University of Tübingen</span><span><sup>2</sup>MIT</span><span><sup>3</sup>IBM Research</span><span><sup>4</sup>MIT-IBM Watson AI Lab</span><span><sup>5</sup>Tübingen AI Center</span></p>
+      <div class="acts">
+        <a href="https://arxiv.org/abs/2604.16617" class="primary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>arXiv</a>
+        <a href="https://arxiv.org/pdf/2604.16617" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6z M14 3v6h5 M10 13h5m-5 4h5"/></svg>PDF</a>
+        <a href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H7a2 2 0 0 0-2 2v3q0 3-3 3 3 0 3 3v3a2 2 0 0 0 2 2h2m6-16h2a2 2 0 0 1 2 2v3q0 3 3 3-3 0-3 3v3a2 2 0 0 1-2 2h-2"/></svg>BibTeX</a>
+        <span class="soon">Code coming soon</span>
+      </div>
     </div>
-    <a class="sheet" href="https://arxiv.org/pdf/2604.16617" aria-label="First page of the paper (PDF)"><span class="sheet__pg"><img src="./static/images/page1.webp" alt="" width="1000" height="1294" decoding="async"><span class="sheet__tag">PDF</span></span></a>
+
+    <figure class="glance" id="overview">
+      <h2>How it works</h2>
+      <button class="zoom" type="button" aria-label="Enlarge AVRT method diagram" aria-haspopup="dialog">
+        <span class="fig" data-fig="avrt"></span>
+        <span class="expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
+      </button>
+      <figcaption>A visual teacher and an audio teacher each explain their answer. A text-only language model combines their explanations. We fine-tune a student on the combined explanations, then train it on more examples using GRPO.</figcaption>
+    </figure>
   </section>
 
-<section class="sec sec--wide" id="overview"><h2>At a glance</h2><div class="sec__body"><figure class="glance"><div class="fig" data-fig="avrt" role="img" aria-label="Schematic of the method"></div><figcaption>A visual teacher and an audio teacher reason separately; a text-only LLM merges the two traces into one audio-visual chain of thought, which trains the student with SFT and then GRPO.</figcaption></figure></div></section>
 <section class="sec" id="abstract"><h2>Abstract</h2><div class="sec__body"><div class="prose"><p> Recent advances in reasoning models have achieved remarkable progress in text-based and single-modality settings, yet transferring these capabilities to multimodal domains such as audio-visual understanding remains challenging, primarily due to the scarcity of high-quality multimodal reasoning data. </p>
 <p> We introduce AVRT (Audio-Visual Reasoning Transfer), a framework that addresses this data bottleneck by composing multimodal reasoning traces from single-modality teacher models. Our key insight is that cross-modal reasoning can emerge from integrating independently generated modality-specific chains of thought: a visual reasoning teacher and an audio reasoning teacher each produce modality-specific reasoning traces, which are then merged by a text-only LLM into unified audio-visual reasoning chains that explicitly correlate cross-modal evidence. </p>
 <p> These composed traces serve as supervision for a two-stage training pipeline: supervised fine-tuning (SFT) provides a reasoning cold start, followed by reinforcement learning (GRPO) on larger-scale data. Across seven benchmarks spanning audio-visual and audio-only tasks, our 3B-parameter model achieves an average improvement of +7.8 points on audio-visual benchmarks and +6.3 on audio benchmarks, while our analysis reveals that audio-visual training improves even single-modality reasoning, providing evidence of cross-modal reasoning transfer. </p></div></div></section>
 <section class="sec" id="method"><h2>Method</h2><div class="sec__body"><figure class="plate"><a class="plate__img" href="./static/images/teaser.png" aria-label="Open full size"><img src="./static/images/teaser.webp" alt="AVRT pipeline overview" width="2333" height="1025" loading="lazy" decoding="async"></a><figcaption>Overview of the AVRT pipeline: We first generate reasoning chains from single-modality teacher models prompted in the format they were optimized for, then leverage an LLM merger to aggregate the information into cross-modal reasoning traces. The resulting audio-visual traces are used to train a student model via supervised fine-tuning (SFT) followed by GRPO fine-tuning.</figcaption></figure></div></section>
-<section class="sec" id="results"><h2>Results</h2><div class="sec__body"><h3>Comparison to State-of-the-Art</h3><div class="tbl" tabindex="0" role="region" aria-label="Comparison to State-of-the-Art"><table>
+<section class="sec" id="results"><h2>Results</h2><div class="sec__body"><h3>Benchmark comparison</h3><div class="tbl" tabindex="0" role="region" aria-label="Benchmark comparison"><table>
   <thead>
     <tr>
       <th rowspan="2">Model</th>
@@ -228,18 +244,25 @@
       <td><strong>75.4</strong> <small class="d">(+3.5)</small></td>
     </tr>
   </tbody>
-</table></div><p class="cap">Comparison across seven benchmarks. AVQA is in-domain (training derived from its training set). All other benchmarks are zero-shot. Reproduced baselines marked with *. AVRT 3B achieves +7.8 AV avg. and +6.3 audio avg. improvement over the Qwen2.5-Omni baseline.</p><h3>Qualitative Results</h3><figure class="plate"><a class="plate__img" href="./static/images/qualitative.png" aria-label="Open full size"><img src="./static/images/qualitative.webp" alt="Qualitative results showing audio-visual reasoning traces" width="2400" height="1326" loading="lazy" decoding="async"></a><figcaption>Qualitative results of the AVRT-trained model on OmniBench. The model retrieves audio and visual information to answer the question, combines the two sources of information, and generates high-quality reasoning chains based on different cues in both modalities.</figcaption></figure></div></section>
-<section class="sec" id="bibtex"><h2>BibTeX</h2><div class="sec__body"><div class="bib"><pre><code>@article{araujo2025avrt,
+</table></div><p class="cap">Comparison across seven benchmarks. AVQA is in-domain (training derived from its training set). All other benchmarks are zero-shot. Reproduced baselines marked with *. AVRT 3B achieves +7.8 AV avg. and +6.3 audio avg. improvement over the Qwen2.5-Omni baseline.</p><h3>Qualitative results</h3><figure class="plate"><a class="plate__img" href="./static/images/qualitative.png" aria-label="Open full size"><img src="./static/images/qualitative.webp" alt="Qualitative results showing audio-visual reasoning traces" width="2400" height="1326" loading="lazy" decoding="async"></a><figcaption>Qualitative results of the AVRT-trained model on OmniBench. The model retrieves audio and visual information to answer the question, combines the two sources of information, and generates high-quality reasoning chains based on different cues in both modalities.</figcaption></figure></div></section>
+<section class="sec" id="bibtex"><h2>BibTeX</h2><div class="sec__body"><div class="bib"><pre><code>@article{araujo2026avrt,
   title={AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers},
   author={Araujo, Edson and Bhati, Saurabhchand and Mirza, M Jehanzeb and Kingsbury, Brian and Thomas, Samuel and Feris, Rogerio and Glass, James R and Kuehne, Hilde},
-  year={2025}
-}</code></pre><button type="button" class="copy">Copy</button></div></div></section>
+  journal={arXiv preprint arXiv:2604.16617},
+  year={2026}
+}</code></pre><button type="button" class="copy" aria-live="polite">Copy</button></div></div></section>
 </main>
 
 <footer class="foot">
-  <a href="/">← Edson Araujo</a>
-  <span>AVRT · Audio-Visual Reasoning Transfer through Single-Modality Teachers</span>
+  <a href="https://edsonroteia.github.io/">← Edson Araujo</a>
+  <a href="#top">Back to top ↑</a>
 </footer>
+
+<dialog aria-labelledby="figure-title">
+  <header><h2 id="figure-title">AVRT</h2><form method="dialog"><button type="submit" aria-label="Close diagram" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form></header>
+  <div class="canvas" tabindex="0" role="region" aria-label="Enlarged method diagram"></div>
+  <p></p>
+</dialog>
 
 <script>window.FIGS_IMG = './static/images/figs/';</script>
 <script src="./static/js/figs.js"></script>
