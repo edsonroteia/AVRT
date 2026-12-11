@@ -1,389 +1,248 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="description"
-        content="AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers">
-  <meta name="keywords" content="Audio-Visual, Reasoning, Reinforcement Learning, Multimodal Learning">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-        rel="stylesheet">
-
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers</title>
+<meta name="description" content="AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers">
+<meta name="keywords" content="Audio-Visual, Reasoning, Reinforcement Learning, Multimodal Learning">
+<meta property="og:title" content="AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./static/images/page1.webp">
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" href="./static/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./static/css/site.css">
+<script>
+  // same theme as the homepage (shared localStorage on edsonroteia.github.io), set before first paint
+  (() => {
+    let t = new URLSearchParams(location.search).get('theme');
+    if (!t) try { t = localStorage.getItem('nl-theme'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 </head>
 <body>
+<header class="bar">
+  <a class="home" href="/"><img src="/images/profile_pic_bright.jpeg" alt="" width="28" height="28"><span>Edson Araujo</span></a>
+  <nav class="toc" aria-label="Sections">
+    <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#bibtex">BibTeX</a>
+  </nav>
+  <button class="theme" type="button" aria-label="Switch light / dark"></button>
+</header>
 
-<nav class="navbar" role="navigation" aria-label="main navigation">
-  <div class="navbar-brand">
-    <a class="navbar-item" href="https://edsonroteia.github.io" title="Home">
-      <span class="icon">
-        <i class="fas fa-home"></i>
-      </span>
-    </a>
-    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-    </a>
-  </div>
-  <div class="navbar-menu">
-    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+<main class="wrap">
+  <section class="hero">
+    <div class="hero__text">
+      <p class="kicker"><span class="v">arXiv 2026</span><span>Reasoning</span></p>
+      <h1>AVRT<small>Audio-Visual Reasoning Transfer through Single-Modality Teachers</small></h1>
+      <p class="au"><a href="https://www.linkedin.com/in/edsonroteia/" class=me>Edson Araujo</a><sup>1</sup>, <a href="https://www.csail.mit.edu/person/saurabhchand-bhati">Saurabhchand Bhati</a><sup>2</sup>, <a href="https://scholar.google.com/citations?user=LMLI4EAAAAAJ">M. Jehanzeb Mirza</a><sup>2</sup>, <a href="https://scholar.google.com/citations?user=E_loSC8AAAAJ">Brian Kingsbury</a><sup>3</sup>, <a href="https://research.ibm.com/people/samuel-thomas">Samuel Thomas</a><sup>3</sup>, <a href="https://research.ibm.com/people/rogerio-feris">Rogerio Feris</a><sup>3,4</sup>, <a href="https://www.csail.mit.edu/person/jim-glass">James R. Glass</a><sup>2</sup>, <a href="https://hildekuehne.github.io/">Hilde Kuehne</a><sup>4,5</sup></p>
+      
+      <p class="aff"><span><sup>1</sup>University of Tubingen</span><span><sup>2</sup>MIT</span><span><sup>3</sup>IBM Research</span><span><sup>4</sup>MIT-IBM Watson AI Lab</span><span><sup>5</sup>Tuebingen AI Center</span></p>
+      <div class="acts"><a href="https://arxiv.org/abs/2604.16617" class="primary" target="_blank" rel="noopener">Paper</a><a href="https://arxiv.org/pdf/2604.16617" target="_blank" rel="noopener">PDF ↗</a><span class="soon" title="Coming soon">Code<small>soon</small></span><a href="#bibtex">BibTeX</a></div>
     </div>
-  </div>
-</nav>
+    <a class="sheet" href="https://arxiv.org/pdf/2604.16617" aria-label="First page of the paper (PDF)"><span class="sheet__pg"><img src="./static/images/page1.webp" alt="" width="1000" height="1294" decoding="async"><span class="sheet__tag">PDF</span></span></a>
+  </section>
 
-
-<section class="hero">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers</h1>
-          <div class="is-size-5 publication-authors">
-            <span class="author-block">
-              <a href="https://www.linkedin.com/in/edsonroteia/">Edson Araujo</a><sup>1</sup>,</span>
-            <span class="author-block">
-              <a href="https://www.csail.mit.edu/person/saurabhchand-bhati">Saurabhchand Bhati</a><sup>2</sup>,</span>
-            <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=LMLI4EAAAAAJ">M. Jehanzeb Mirza</a><sup>2</sup>,</span>
-            <span class="author-block">
-              <a href="https://scholar.google.com/citations?user=E_loSC8AAAAJ">Brian Kingsbury</a><sup>3</sup>,</span>
-            <span class="author-block">
-              <a href="https://research.ibm.com/people/samuel-thomas">Samuel Thomas</a><sup>3</sup>,</span>
-            <span class="author-block">
-              <a href="https://research.ibm.com/people/rogerio-feris">Rogerio Feris</a><sup>3,4</sup>,</span>
-            <span class="author-block">
-              <a href="https://www.csail.mit.edu/person/jim-glass">James R. Glass</a><sup>2</sup>,</span>
-            <span class="author-block">
-              <a href="https://hildekuehne.github.io/">Hilde Kuehne</a><sup>4,5</sup></span>
-          </div>
-
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>University of Tubingen,</span>
-            <span class="author-block"><sup>2</sup>MIT,</span>
-            <span class="author-block"><sup>3</sup>IBM Research,</span>
-            <span class="author-block"><sup>4</sup>MIT-IBM Watson AI Lab,</span>
-            <span class="author-block"><sup>5</sup>Tuebingen AI Center</span>
-          </div>
-
-          <div class="column has-text-centered">
-            <div class="publication-links">
-              <span class="link-block">
-                <a href="https://arxiv.org/abs/2604.16617" class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a href="#" class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                  <span class="tooltip">Coming soon!</span>
-                </a>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered is-vcentered">
-      <div class="column">
-        <h2 class="title is-3 has-text-centered">Abstract</h2>
-        <div class="content">
-          <p>
-            Recent advances in reasoning models have achieved remarkable progress in text-based and single-modality settings, yet transferring these capabilities to multimodal domains such as audio-visual understanding remains challenging, primarily due to the scarcity of high-quality multimodal reasoning data.
-          </p>
-          <p>
-            We introduce AVRT (Audio-Visual Reasoning Transfer), a framework that addresses this data bottleneck by composing multimodal reasoning traces from single-modality teacher models. Our key insight is that cross-modal reasoning can emerge from integrating independently generated modality-specific chains of thought: a visual reasoning teacher and an audio reasoning teacher each produce modality-specific reasoning traces, which are then merged by a text-only LLM into unified audio-visual reasoning chains that explicitly correlate cross-modal evidence.
-          </p>
-          <p>
-            These composed traces serve as supervision for a two-stage training pipeline: supervised fine-tuning (SFT) provides a reasoning cold start, followed by reinforcement learning (GRPO) on larger-scale data. Across seven benchmarks spanning audio-visual and audio-only tasks, our 3B-parameter model achieves an average improvement of +7.8 points on audio-visual benchmarks and +6.3 on audio benchmarks, while our analysis reveals that audio-visual training improves even single-modality reasoning, providing evidence of cross-modal reasoning transfer.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-10">
-          <h2 class="title is-3">Method Overview</h2>
-          <div class="content">
-            <img src="./static/images/teaser.png" alt="AVRT pipeline overview"/>
-            <p class="has-text-centered">
-              Overview of the AVRT pipeline: We first generate reasoning chains from single-modality teacher models prompted in the format they were optimized for, then leverage an LLM merger to aggregate the information into cross-modal reasoning traces. The resulting audio-visual traces are used to train a student model via supervised fine-tuning (SFT) followed by GRPO fine-tuning.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3">Results</h2>
-
-    <section class="section">
-      <div class="container is-max-desktop">
-        <h3 class="title is-4">Comparison to State-of-the-Art</h3>
-        <div style="overflow-x: auto;">
-        <table class="table is-striped is-bordered is-hoverable" style="border-collapse: collapse; width: 100%;">
-          <thead>
-            <tr>
-              <th rowspan="2" style="text-align: left; vertical-align: middle;">Model</th>
-              <th rowspan="2" style="text-align: center; vertical-align: middle;">Reasoning</th>
-              <th colspan="6" style="text-align: center; border-bottom: 1px solid #ddd;"><em>Audio-Visual</em></th>
-              <th colspan="2" style="text-align: center; border-bottom: 1px solid #ddd;"><em>Audio</em></th>
-            </tr>
-            <tr>
-              <th style="text-align: center;">AVQA<sup>&dagger;</sup></th>
-              <th style="text-align: center;">DailyOmni</th>
-              <th style="text-align: center;">OmniBench</th>
-              <th style="text-align: center;">Video-MME</th>
-              <th style="text-align: center;">Riva-S</th>
-              <th style="text-align: center;">Riva-A</th>
-              <th style="text-align: center;">MMAR</th>
-              <th style="text-align: center;">MMAU</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td colspan="10" style="text-align: left; font-style: italic; background: #f5f5f5;">3B Audio-Visual Models</td></tr>
-            <tr>
-              <td>AVATAR</td>
-              <td style="text-align: center;">&#10003;</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">44.7</td>
-              <td style="text-align: center;">45.8</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-            </tr>
-            <tr>
-              <td>Qwen2.5 Omni*</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">88.3</td>
-              <td style="text-align: center;">43.1</td>
-              <td style="text-align: center;">50.2</td>
-              <td style="text-align: center;">55.4</td>
-              <td style="text-align: center;">62.4</td>
-              <td style="text-align: center;">38.4</td>
-              <td style="text-align: center;">53.7</td>
-              <td style="text-align: center;">61.1</td>
-            </tr>
-            <tr style="background-color: #f7f3ef; border-left: 4px solid #b8705a;">
-              <td><strong>AVRT (Ours) 3B</strong></td>
-              <td style="text-align: center;">&#10003;</td>
-              <td style="text-align: center;"><strong>91.1</strong> <small style="color: #2a6e4a;">(+2.8)</small></td>
-              <td style="text-align: center;"><strong>49.2</strong> <small style="color: #2a6e4a;">(+6.1)</small></td>
-              <td style="text-align: center;"><strong>56.3</strong> <small style="color: #2a6e4a;">(+6.1)</small></td>
-              <td style="text-align: center;"><strong>62.6</strong> <small style="color: #2a6e4a;">(+7.2)</small></td>
-              <td style="text-align: center;"><strong>71.3</strong> <small style="color: #2a6e4a;">(+8.9)</small></td>
-              <td style="text-align: center;"><strong>49.3</strong> <small style="color: #2a6e4a;">(+10.9)</small></td>
-              <td style="text-align: center;"><strong>57.3</strong> <small style="color: #2a6e4a;">(+3.6)</small></td>
-              <td style="text-align: center;"><strong>70.0</strong> <small style="color: #2a6e4a;">(+8.9)</small></td>
-            </tr>
-
-            <tr><td colspan="10" style="text-align: left; font-style: italic; background: #f5f5f5;">7B Audio-Visual Models</td></tr>
-            <tr>
-              <td>EchoInk</td>
-              <td style="text-align: center;">&#10003;</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">46.2</td>
-              <td style="text-align: center;">46.5</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-            </tr>
-            <tr>
-              <td>Omni-R1</td>
-              <td style="text-align: center;">&#10003;</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">46.8</td>
-              <td style="text-align: center;">46.9</td>
-              <td style="text-align: center;">60.7</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-            </tr>
-            <tr>
-              <td>HumanOmni</td>
-              <td style="text-align: center;">&#10003;</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">47.6</td>
-              <td style="text-align: center;">44.9</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-            </tr>
-            <tr>
-              <td>Ola-7B</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">52.3</td>
-              <td style="text-align: center;">45.3</td>
-              <td style="text-align: center;"><strong>68.4</strong></td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-            </tr>
-            <tr>
-              <td>AV-Reasoner</td>
-              <td style="text-align: center;">&#10003;</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">53.8</td>
-              <td style="text-align: center;">48.3</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-            </tr>
-            <tr>
-              <td>AVATAR</td>
-              <td style="text-align: center;">&#10003;</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">47.0</td>
-              <td style="text-align: center;">49.1</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">-</td>
-            </tr>
-            <tr>
-              <td>V-RTS*</td>
-              <td style="text-align: center;">&#10003;</td>
-              <td style="text-align: center;">86.6</td>
-              <td style="text-align: center;">47.8</td>
-              <td style="text-align: center;">35.3</td>
-              <td style="text-align: center;">63.0</td>
-              <td style="text-align: center;">70.3</td>
-              <td style="text-align: center;">48.9</td>
-              <td style="text-align: center; font-style: italic;">N/A</td>
-              <td style="text-align: center; font-style: italic;">N/A</td>
-            </tr>
-            <tr>
-              <td>v-SALMONN-o1*</td>
-              <td style="text-align: center;">&#10003;</td>
-              <td style="text-align: center;">84.8</td>
-              <td style="text-align: center;"><strong>64.0</strong></td>
-              <td style="text-align: center;">40.5</td>
-              <td style="text-align: center;">41.3</td>
-              <td style="text-align: center;"><strong>76.7</strong></td>
-              <td style="text-align: center;">48.3</td>
-              <td style="text-align: center;">51.2</td>
-              <td style="text-align: center;">53.8</td>
-            </tr>
-            <tr>
-              <td>Qwen2.5 Omni*</td>
-              <td style="text-align: center;">-</td>
-              <td style="text-align: center;">84.9</td>
-              <td style="text-align: center;">51.5</td>
-              <td style="text-align: center;">50.7</td>
-              <td style="text-align: center;">58.1</td>
-              <td style="text-align: center;">74.9</td>
-              <td style="text-align: center;">41.3</td>
-              <td style="text-align: center;">56.5</td>
-              <td style="text-align: center;">71.9</td>
-            </tr>
-            <tr style="background-color: #f7f3ef; border-left: 4px solid #b8705a;">
-              <td><strong>AVRT (Ours) 7B</strong></td>
-              <td style="text-align: center;">&#10003;</td>
-              <td style="text-align: center;"><strong>90.4</strong> <small style="color: #2a6e4a;">(+5.5)</small></td>
-              <td style="text-align: center;">54.4 <small style="color: #2a6e4a;">(+2.9)</small></td>
-              <td style="text-align: center;"><strong>57.1</strong> <small style="color: #2a6e4a;">(+6.4)</small></td>
-              <td style="text-align: center;">64.1 <small style="color: #2a6e4a;">(+6.0)</small></td>
-              <td style="text-align: center;">75.3 <small style="color: #2a6e4a;">(+0.4)</small></td>
-              <td style="text-align: center;"><strong>50.7</strong> <small style="color: #2a6e4a;">(+9.4)</small></td>
-              <td style="text-align: center;"><strong>59.1</strong> <small style="color: #2a6e4a;">(+2.6)</small></td>
-              <td style="text-align: center;"><strong>75.4</strong> <small style="color: #2a6e4a;">(+3.5)</small></td>
-            </tr>
-          </tbody>
-        </table>
-        </div>
-        <p class="has-text-centered">
-          Comparison across seven benchmarks. AVQA is in-domain (training derived from its training set). All other benchmarks are zero-shot. Reproduced baselines marked with *. AVRT 3B achieves +7.8 AV avg. and +6.3 audio avg. improvement over the Qwen2.5-Omni baseline.
-        </p>
-      </div>
-    </section>
-
-    <!-- Qualitative Results -->
-    <section class="section">
-      <div class="container is-max-desktop">
-        <h3 class="title is-4">Qualitative Results</h3>
-        <div class="content">
-          <img src="./static/images/qualitative.png" alt="Qualitative results showing audio-visual reasoning traces"/>
-          <p class="has-text-centered">
-            Qualitative results of the AVRT-trained model on OmniBench. The model retrieves audio and visual information to answer the question, combines the two sources of information, and generates high-quality reasoning chains based on different cues in both modalities.
-          </p>
-        </div>
-      </div>
-    </section>
-  </div>
-</section>
-
-<section class="section" id="BibTeX">
-  <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
-    <pre><code>@article{araujo2025avrt,
+<section class="sec sec--wide" id="overview"><h2>At a glance</h2><div class="sec__body"><figure class="glance"><div class="fig" data-fig="avrt" role="img" aria-label="Schematic of the method"></div><figcaption>A visual teacher and an audio teacher reason separately; a text-only LLM merges the two traces into one audio-visual chain of thought, which trains the student with SFT and then GRPO.</figcaption></figure></div></section>
+<section class="sec" id="abstract"><h2>Abstract</h2><div class="sec__body"><div class="prose"><p> Recent advances in reasoning models have achieved remarkable progress in text-based and single-modality settings, yet transferring these capabilities to multimodal domains such as audio-visual understanding remains challenging, primarily due to the scarcity of high-quality multimodal reasoning data. </p>
+<p> We introduce AVRT (Audio-Visual Reasoning Transfer), a framework that addresses this data bottleneck by composing multimodal reasoning traces from single-modality teacher models. Our key insight is that cross-modal reasoning can emerge from integrating independently generated modality-specific chains of thought: a visual reasoning teacher and an audio reasoning teacher each produce modality-specific reasoning traces, which are then merged by a text-only LLM into unified audio-visual reasoning chains that explicitly correlate cross-modal evidence. </p>
+<p> These composed traces serve as supervision for a two-stage training pipeline: supervised fine-tuning (SFT) provides a reasoning cold start, followed by reinforcement learning (GRPO) on larger-scale data. Across seven benchmarks spanning audio-visual and audio-only tasks, our 3B-parameter model achieves an average improvement of +7.8 points on audio-visual benchmarks and +6.3 on audio benchmarks, while our analysis reveals that audio-visual training improves even single-modality reasoning, providing evidence of cross-modal reasoning transfer. </p></div></div></section>
+<section class="sec" id="method"><h2>Method</h2><div class="sec__body"><figure class="plate"><a class="plate__img" href="./static/images/teaser.png" aria-label="Open full size"><img src="./static/images/teaser.webp" alt="AVRT pipeline overview" width="2333" height="1025" loading="lazy" decoding="async"></a><figcaption>Overview of the AVRT pipeline: We first generate reasoning chains from single-modality teacher models prompted in the format they were optimized for, then leverage an LLM merger to aggregate the information into cross-modal reasoning traces. The resulting audio-visual traces are used to train a student model via supervised fine-tuning (SFT) followed by GRPO fine-tuning.</figcaption></figure></div></section>
+<section class="sec" id="results"><h2>Results</h2><div class="sec__body"><h3>Comparison to State-of-the-Art</h3><div class="tbl" tabindex="0" role="region" aria-label="Comparison to State-of-the-Art"><table>
+  <thead>
+    <tr>
+      <th rowspan="2">Model</th>
+      <th rowspan="2">Reasoning</th>
+      <th colspan="6"><em>Audio-Visual</em></th>
+      <th colspan="2"><em>Audio</em></th>
+    </tr>
+    <tr>
+      <th>AVQA<sup>&dagger;</sup></th>
+      <th>DailyOmni</th>
+      <th>OmniBench</th>
+      <th>Video-MME</th>
+      <th>Riva-S</th>
+      <th>Riva-A</th>
+      <th>MMAR</th>
+      <th>MMAU</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="grp"><td colspan="10">3B Audio-Visual Models</td></tr>
+    <tr>
+      <td>AVATAR</td>
+      <td>&#10003;</td>
+      <td>-</td>
+      <td>44.7</td>
+      <td>45.8</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>Qwen2.5 Omni*</td>
+      <td>-</td>
+      <td>88.3</td>
+      <td>43.1</td>
+      <td>50.2</td>
+      <td>55.4</td>
+      <td>62.4</td>
+      <td>38.4</td>
+      <td>53.7</td>
+      <td>61.1</td>
+    </tr>
+    <tr class="ours">
+      <td><strong>AVRT (Ours) 3B</strong></td>
+      <td>&#10003;</td>
+      <td><strong>91.1</strong> <small class="d">(+2.8)</small></td>
+      <td><strong>49.2</strong> <small class="d">(+6.1)</small></td>
+      <td><strong>56.3</strong> <small class="d">(+6.1)</small></td>
+      <td><strong>62.6</strong> <small class="d">(+7.2)</small></td>
+      <td><strong>71.3</strong> <small class="d">(+8.9)</small></td>
+      <td><strong>49.3</strong> <small class="d">(+10.9)</small></td>
+      <td><strong>57.3</strong> <small class="d">(+3.6)</small></td>
+      <td><strong>70.0</strong> <small class="d">(+8.9)</small></td>
+    </tr>
+    <tr class="grp"><td colspan="10">7B Audio-Visual Models</td></tr>
+    <tr>
+      <td>EchoInk</td>
+      <td>&#10003;</td>
+      <td>-</td>
+      <td>46.2</td>
+      <td>46.5</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>Omni-R1</td>
+      <td>&#10003;</td>
+      <td>-</td>
+      <td>46.8</td>
+      <td>46.9</td>
+      <td>60.7</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>HumanOmni</td>
+      <td>&#10003;</td>
+      <td>-</td>
+      <td>47.6</td>
+      <td>44.9</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>Ola-7B</td>
+      <td>-</td>
+      <td>-</td>
+      <td>52.3</td>
+      <td>45.3</td>
+      <td><strong>68.4</strong></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>AV-Reasoner</td>
+      <td>&#10003;</td>
+      <td>-</td>
+      <td>53.8</td>
+      <td>48.3</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>AVATAR</td>
+      <td>&#10003;</td>
+      <td>-</td>
+      <td>47.0</td>
+      <td>49.1</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>V-RTS*</td>
+      <td>&#10003;</td>
+      <td>86.6</td>
+      <td>47.8</td>
+      <td>35.3</td>
+      <td>63.0</td>
+      <td>70.3</td>
+      <td>48.9</td>
+      <td>N/A</td>
+      <td>N/A</td>
+    </tr>
+    <tr>
+      <td>v-SALMONN-o1*</td>
+      <td>&#10003;</td>
+      <td>84.8</td>
+      <td><strong>64.0</strong></td>
+      <td>40.5</td>
+      <td>41.3</td>
+      <td><strong>76.7</strong></td>
+      <td>48.3</td>
+      <td>51.2</td>
+      <td>53.8</td>
+    </tr>
+    <tr>
+      <td>Qwen2.5 Omni*</td>
+      <td>-</td>
+      <td>84.9</td>
+      <td>51.5</td>
+      <td>50.7</td>
+      <td>58.1</td>
+      <td>74.9</td>
+      <td>41.3</td>
+      <td>56.5</td>
+      <td>71.9</td>
+    </tr>
+    <tr class="ours">
+      <td><strong>AVRT (Ours) 7B</strong></td>
+      <td>&#10003;</td>
+      <td><strong>90.4</strong> <small class="d">(+5.5)</small></td>
+      <td>54.4 <small class="d">(+2.9)</small></td>
+      <td><strong>57.1</strong> <small class="d">(+6.4)</small></td>
+      <td>64.1 <small class="d">(+6.0)</small></td>
+      <td>75.3 <small class="d">(+0.4)</small></td>
+      <td><strong>50.7</strong> <small class="d">(+9.4)</small></td>
+      <td><strong>59.1</strong> <small class="d">(+2.6)</small></td>
+      <td><strong>75.4</strong> <small class="d">(+3.5)</small></td>
+    </tr>
+  </tbody>
+</table></div><p class="cap">Comparison across seven benchmarks. AVQA is in-domain (training derived from its training set). All other benchmarks are zero-shot. Reproduced baselines marked with *. AVRT 3B achieves +7.8 AV avg. and +6.3 audio avg. improvement over the Qwen2.5-Omni baseline.</p><h3>Qualitative Results</h3><figure class="plate"><a class="plate__img" href="./static/images/qualitative.png" aria-label="Open full size"><img src="./static/images/qualitative.webp" alt="Qualitative results showing audio-visual reasoning traces" width="2400" height="1326" loading="lazy" decoding="async"></a><figcaption>Qualitative results of the AVRT-trained model on OmniBench. The model retrieves audio and visual information to answer the question, combines the two sources of information, and generates high-quality reasoning chains based on different cues in both modalities.</figcaption></figure></div></section>
+<section class="sec" id="bibtex"><h2>BibTeX</h2><div class="sec__body"><div class="bib"><pre><code>@article{araujo2025avrt,
   title={AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers},
   author={Araujo, Edson and Bhati, Saurabhchand and Mirza, M Jehanzeb and Kingsbury, Brian and Thomas, Samuel and Feris, Rogerio and Glass, James R and Kuehne, Hilde},
   year={2025}
-}</code></pre>
-  </div>
-</section>
+}</code></pre><button type="button" class="copy">Copy</button></div></div></section>
+</main>
 
-
-<footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-          <p>
-            Website template from <a href="https://github.com/nerfies/nerfies.github.io">nerfies</a>.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
+<footer class="foot">
+  <a href="/">← Edson Araujo</a>
+  <span>AVRT · Audio-Visual Reasoning Transfer through Single-Modality Teachers</span>
 </footer>
 
+<script>window.FIGS_IMG = './static/images/figs/';</script>
+<script src="./static/js/figs.js"></script>
+<script src="./static/js/page.js"></script>
 </body>
 </html>
