@@ -4,13 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers</title>
-<meta name="description" content="AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers">
-<meta name="keywords" content="Audio-Visual, Reasoning, Reinforcement Learning, Multimodal Learning">
-<meta property="og:title" content="AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers">
-<meta property="og:type" content="website">
+<meta name="description" content="AVRT combines explanations from an audio teacher and a visual teacher to train a model to reason about what it sees and hears.">
 <link rel="canonical" href="https://edsonroteia.github.io/AVRT/">
+<meta name="citation_title" content="AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers">
+<meta name="citation_author" content="Edson Araujo">
+<meta name="citation_author" content="Saurabhchand Bhati">
+<meta name="citation_author" content="M. Jehanzeb Mirza">
+<meta name="citation_author" content="Brian Kingsbury">
+<meta name="citation_author" content="Samuel Thomas">
+<meta name="citation_author" content="Rogerio Feris">
+<meta name="citation_author" content="James R. Glass">
+<meta name="citation_author" content="Hilde Kuehne">
+<meta name="citation_publication_date" content="2026/04/17">
+<meta name="citation_doi" content="10.48550/arXiv.2604.16617">
+<meta name="citation_arxiv_id" content="2604.16617">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Edson Araujo">
+<meta property="og:title" content="AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers">
+<meta property="og:description" content="AVRT combines explanations from an audio teacher and a visual teacher to train a model to reason about what it sees and hears.">
 <meta property="og:url" content="https://edsonroteia.github.io/AVRT/">
-<meta property="og:image" content="https://edsonroteia.github.io/AVRT/static/images/page1.webp">
+<meta property="og:image" content="https://edsonroteia.github.io/AVRT/static/images/teaser.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2333">
+<meta property="og:image:height" content="1025">
+<meta property="og:image:alt" content="AVRT combines audio and visual reasoning traces with a text-only language model, then trains a student with supervised fine-tuning and reinforcement learning.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers">
+<meta name="twitter:description" content="AVRT combines explanations from an audio teacher and a visual teacher to train a model to reason about what it sees and hears.">
+<meta name="twitter:image" content="https://edsonroteia.github.io/AVRT/static/images/teaser.png">
+<meta name="twitter:image:alt" content="AVRT combines audio and visual reasoning traces with a text-only language model, then trains a student with supervised fine-tuning and reinforcement learning.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://edsonroteia.github.io/AVRT/#paper",
+  "url": "https://edsonroteia.github.io/AVRT/",
+  "name": "AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers",
+  "headline": "AVRT: Audio-Visual Reasoning Transfer through Single-Modality Teachers",
+  "description": "AVRT combines explanations from an audio teacher and a visual teacher to train a model to reason about what it sees and hears.",
+  "datePublished": "2026-04-17",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Edson Araujo",
+      "@id": "https://edsonroteia.github.io/#person",
+      "url": "https://edsonroteia.github.io/"
+    },
+    {
+      "@type": "Person",
+      "name": "Saurabhchand Bhati"
+    },
+    {
+      "@type": "Person",
+      "name": "M. Jehanzeb Mirza"
+    },
+    {
+      "@type": "Person",
+      "name": "Brian Kingsbury"
+    },
+    {
+      "@type": "Person",
+      "name": "Samuel Thomas"
+    },
+    {
+      "@type": "Person",
+      "name": "Rogerio Feris"
+    },
+    {
+      "@type": "Person",
+      "name": "James R. Glass"
+    },
+    {
+      "@type": "Person",
+      "name": "Hilde Kuehne"
+    }
+  ],
+  "image": "https://edsonroteia.github.io/AVRT/static/images/teaser.png",
+  "identifier": "https://doi.org/10.48550/arXiv.2604.16617",
+  "sameAs": "https://arxiv.org/abs/2604.16617",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://arxiv.org/pdf/2604.16617",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
 <link rel="icon" href="https://edsonroteia.github.io/favicon.svg">
 <link rel="preload" href="./static/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./static/css/site.css">
@@ -39,9 +117,9 @@
       <div class="title">
         <p class="kicker"><span class="v">arXiv 2026</span><span>Audio-visual reasoning</span></p>
         <h1>AVRT<small>Audio-Visual Reasoning Transfer through Single-Modality Teachers</small></h1>
-        <a class="sheet" href="https://arxiv.org/pdf/2604.16617" aria-label="First page of the paper (PDF)"><span class="sheet__pg"><img src="./static/images/page1.webp" alt="" width="1000" height="1294" decoding="async"><span class="sheet__tag">PDF</span></span></a>
+        <a class="sheet" href="https://arxiv.org/pdf/2604.16617" aria-label="First page of the paper (PDF)"><span class="sheet__pg"><img src="./static/images/page1.webp" alt="" width="1000" height="1295" decoding="async"><span class="sheet__tag">PDF</span></span></a>
       </div>
-      <p class="au"><a href="https://www.linkedin.com/in/edsonroteia/" class="me">Edson Araujo</a><sup>1</sup>, <a href="https://www.csail.mit.edu/person/saurabhchand-bhati">Saurabhchand Bhati</a><sup>2</sup>, <a href="https://scholar.google.com/citations?user=LMLI4EAAAAAJ">M. Jehanzeb Mirza</a><sup>2</sup>, <a href="https://scholar.google.com/citations?user=E_loSC8AAAAJ">Brian Kingsbury</a><sup>3</sup>, <a href="https://research.ibm.com/people/samuel-thomas">Samuel Thomas</a><sup>3</sup>, <a href="https://research.ibm.com/people/rogerio-feris">Rogerio Feris</a><sup>3,4</sup>, <a href="https://www.csail.mit.edu/person/jim-glass">James R. Glass</a><sup>2</sup>, <a href="https://hildekuehne.github.io/">Hilde Kuehne</a><sup>4,5</sup></p>
+      <p class="au citation_author"><a href="https://www.linkedin.com/in/edsonroteia/" class="me">Edson Araujo</a><sup>1</sup>, <a href="https://www.csail.mit.edu/person/saurabhchand-bhati">Saurabhchand Bhati</a><sup>2</sup>, <a href="https://scholar.google.com/citations?user=LMLI4EAAAAAJ">M. Jehanzeb Mirza</a><sup>2</sup>, <a href="https://scholar.google.com/citations?user=E_loSC8AAAAJ">Brian Kingsbury</a><sup>3</sup>, <a href="https://research.ibm.com/people/samuel-thomas">Samuel Thomas</a><sup>3</sup>, <a href="https://research.ibm.com/people/rogerio-feris">Rogerio Feris</a><sup>3,4</sup>, <a href="https://www.csail.mit.edu/person/jim-glass">James R. Glass</a><sup>2</sup>, <a href="https://hildekuehne.github.io/">Hilde Kuehne</a><sup>4,5</sup></p>
       <p class="aff"><span><sup>1</sup>University of Tübingen</span><span><sup>2</sup>MIT</span><span><sup>3</sup>IBM Research</span><span><sup>4</sup>MIT-IBM Watson AI Lab</span><span><sup>5</sup>Tübingen AI Center</span></p>
       <div class="acts">
         <a href="https://arxiv.org/abs/2604.16617" class="primary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>arXiv</a>
@@ -64,7 +142,7 @@
 <section class="sec" id="abstract"><h2>Abstract</h2><div class="sec__body"><div class="prose"><p> Recent advances in reasoning models have achieved remarkable progress in text-based and single-modality settings, yet transferring these capabilities to multimodal domains such as audio-visual understanding remains challenging, primarily due to the scarcity of high-quality multimodal reasoning data. </p>
 <p> We introduce AVRT (Audio-Visual Reasoning Transfer), a framework that addresses this data bottleneck by composing multimodal reasoning traces from single-modality teacher models. Our key insight is that cross-modal reasoning can emerge from integrating independently generated modality-specific chains of thought: a visual reasoning teacher and an audio reasoning teacher each produce modality-specific reasoning traces, which are then merged by a text-only LLM into unified audio-visual reasoning chains that explicitly correlate cross-modal evidence. </p>
 <p> These composed traces serve as supervision for a two-stage training pipeline: supervised fine-tuning (SFT) provides a reasoning cold start, followed by reinforcement learning (GRPO) on larger-scale data. Across seven benchmarks spanning audio-visual and audio-only tasks, our 3B-parameter model achieves an average improvement of +7.8 points on audio-visual benchmarks and +6.3 on audio benchmarks, while our analysis reveals that audio-visual training improves even single-modality reasoning, providing evidence of cross-modal reasoning transfer. </p></div></div></section>
-<section class="sec" id="method"><h2>Method</h2><div class="sec__body"><figure class="plate"><a class="plate__img" href="./static/images/teaser.png" aria-label="Open full size"><img src="./static/images/teaser.webp" alt="AVRT pipeline overview" width="2333" height="1025" loading="lazy" decoding="async"></a><figcaption>Overview of the AVRT pipeline: We first generate reasoning chains from single-modality teacher models prompted in the format they were optimized for, then leverage an LLM merger to aggregate the information into cross-modal reasoning traces. The resulting audio-visual traces are used to train a student model via supervised fine-tuning (SFT) followed by GRPO fine-tuning.</figcaption></figure></div></section>
+<section class="sec" id="method"><h2>Method</h2><div class="sec__body"><figure class="plate"><a class="plate__img" href="./static/images/teaser.png" aria-label="Open full size"><img src="./static/images/teaser.webp" alt="AVRT combines audio and visual reasoning traces with a text-only language model, then trains a student with supervised fine-tuning and reinforcement learning." width="2333" height="1025" loading="lazy" decoding="async"></a><figcaption>Overview of the AVRT pipeline: We first generate reasoning chains from single-modality teacher models prompted in the format they were optimized for, then leverage an LLM merger to aggregate the information into cross-modal reasoning traces. The resulting audio-visual traces are used to train a student model via supervised fine-tuning (SFT) followed by GRPO fine-tuning.</figcaption></figure></div></section>
 <section class="sec" id="results"><h2>Results</h2><div class="sec__body"><h3>Benchmark comparison</h3><div class="tbl" tabindex="0" role="region" aria-label="Benchmark comparison"><table>
   <thead>
     <tr>
